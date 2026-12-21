@@ -11,6 +11,8 @@ Read `references/writing.md` for evidence and writing, `references/ground-up.md`
 
 Identify the central responsibility, recruiter priorities, required and optional criteria, versions, duration, domain, ownership, leadership and communication. Separate explicit requirements from context. Account for assessment weights, alternatives and exclusions. If the primary focus is WebSphere administration, seek hands-on runtime configuration, diagnosis or recovery as the JD requests. Generic Java development alone is insufficient. Map requirements to dated projects. Show confirmed career evolution without inventing progression.
 
+**Before scoring or delivery**, apply every check in `references/quality.md`. Run `scripts/score.py` on the actual input and any exported revision as directed in `references/validation.md`. If code is unavailable perform the same checks manually. Recheck every existing and proposed employer-specific technology claim. Do not give project credit for generic knowledge claims.
+
 ## Select the original
 
 Use the explicitly supplied candidate resume first. Otherwise review all available source variants for this person, including all eight when provided. Exclude other people's resumes, format examples and previous outputs unless explicitly designated. Rank by JD fit under the common rubric, breaking ties by primary evidence, recency and least unsupported change. Record source and rationale privately. Disclose material access limitations. If the user provides only career details, route to resume-builder when available or follow the ground-up, writing and reference layout instructions here. Never use a format example as candidate data. Request only missing essential information.

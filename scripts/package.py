@@ -1,6 +1,7 @@
 """Package exactly the reviewed files named in MANIFEST.txt."""
 from pathlib import Path
 import hashlib
+import json
 import re
 import zipfile
 
@@ -31,11 +32,21 @@ def package():
     guide = OUT / 'Resume-Review-Suite.md'
     guide.write_bytes(bundles['resume-review-suite']['resume-review-suite/' + guide.name])
     sums = [hashlib.sha256(guide.read_bytes()).hexdigest() + '  ' + guide.name]
+    source = bundles['resume-review-suite']
+    plugin = {p.removeprefix('resume-review-suite/'): v for p, v in source.items()
+              if p.startswith('resume-review-suite/skills/') or p == 'resume-review-suite/plugin.json'}
+    if json.loads(plugin['plugin.json'])['version'] != VERSION:
+        raise ValueError('Plugin version mismatch')
+    bundles['resume-review-suite-plugin'] = plugin
     for name, contents in sorted(bundles.items()):
-        if name != 'resume-review-suite':
+        if name + '/SKILL.md' in contents:
             refs = [value for path, value in contents.items() if '/references/' in path]
             prompt = contents[name + '/SKILL.md'].split(b'---', 2)[2].strip()
             contents[name + '/CHAT.md'] = b'\n\n'.join([prompt, *refs]) + b'\n'
+            checker = contents.get(name + '/scripts/score.py')
+            if checker:
+                contents[name + '/CHAT.md'] += (b'\n## Optional standalone Python checker\n\n'
+                    b'```python\n' + checker + b'\n```\n')
         archive = OUT / f'{name}-v{VERSION}.zip'
         with zipfile.ZipFile(archive, 'w') as z:
             for path, value in sorted(contents.items()):

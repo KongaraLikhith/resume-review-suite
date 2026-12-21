@@ -56,7 +56,19 @@ class Downloads(unittest.TestCase):
                     for ref in skill.parent.glob('references/*.md'):
                         self.assertIn(ref.read_bytes(), chat)
             checks = (output / 'SHA256SUMS').read_text().splitlines()
-            self.assertEqual(len(checks), 7)
+            self.assertEqual(len(checks), 8)
+            with ZipFile(output / f'resume-review-suite-plugin-v{VERSION}.zip') as plugin:
+                files = {p for p in (ROOT / 'MANIFEST.txt').read_text().splitlines()
+                         if p.startswith('skills/')} | {'plugin.json'}
+                self.assertEqual(set(plugin.namelist()), files)
+                self.assertEqual(len([p for p in files if p.endswith('/SKILL.md')]), 5)
+                for p in files:
+                    self.assertEqual(plugin.read(p), (ROOT / p).read_bytes())
+                for path in files:
+                    if path.endswith('/scripts/score.py'):
+                        skill = path.split('/')[1]
+                        with ZipFile(output / f'{skill}-v{VERSION}.zip') as z:
+                            self.assertIn(plugin.read(path), z.read(skill + '/CHAT.md'))
             for line in checks:
                 digest, filename = line.split('  ')
                 self.assertEqual(hashlib.sha256((output / filename).read_bytes()).hexdigest(), digest)

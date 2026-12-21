@@ -28,10 +28,24 @@ Verify every protected string and actual output, including contact links, projec
 
 ## Calculator input
 
-Run `python3 scripts/score.py < evidence.json` relative to the skill. Use an ordered boolean list for the five parsing checks above, or null entries when unknown. Use lowercase group keys technical, experience, duties, tools, preferred, domain, credentials. Mark preferred items required=false. Supply explicit positive weights in place of the default 2 or 1 as needed. Keep evidence locations separately. Example with one requirement only
+Run `python3 scripts/score.py < evidence.json` relative to the skill. Use an ordered boolean list for the five parsing checks above, or null entries when unknown. Use lowercase group keys technical, experience, duties, tools, preferred, domain, credentials. Mark preferred items required=false. Supply explicit positive weights in place of the default 2 or 1 as needed. Include a location for every practical example. Example with one requirement only
 
 ```json
 {"requirements":[{"id":"runtime","group":"technical","status":"keyword only","primary":true}],"terms":[{"present":true,"primary":true}],"parse":[true,true,true,true,true]}
 ```
 
-The calculator only performs arithmetic. Apply decision gates independently and round reported scores at the end.
+### Checking a file
+
+Run the included score.py from its directory in a trusted environment. Read only the intended private case. Use `python score.py --scan resume.docx` for a wording pass and `python score.py --resume resume.docx < evidence.json` for the full calculation. Plain text and Markdown are supported. For PDF, first extract text privately with one bullet per line and inspect the rendered pages separately. For a pasted resume omit file parsing points unless actually verified. The assistant prepares the private evidence input. Never require the candidate to write JSON.
+
+Use `requirements` with unique IDs and groups technical, experience, duties, tools, preferred, domain or credentials. Status is strong, partial, transferable, keyword only, not demonstrated or requires validation. Mark preferred items required=false. Use explicit numeric weights where stated. Pass visible `terms` with boolean present and an optional primary or weight. Supply `parse` as the five ordered booleans from the scoring rules or use null for any unknown check.
+
+For practical criteria supply the exact full project or experience paragraph, section, location and the relevant technology claim IDs. Technical, duties and tools default to hands-on. Set hands_on=true for other practical criteria too. Use false only for a genuinely nonpractical requirement and quote the JD in knowledge_requirement for those exceptions. Require skill-specific evidence even if the same bullet supports another tool. Check that the passage supports the supplied strength. A practical claim without a full matched quote or named action must be rechecked. Check verb exceptions manually and record the reason. Use the exact spelling in the quote for technology and validate aliases independently.
+
+Pass every employer and tool pairing in claims, including non-JD technologies. Use unique IDs, one version per entry. Use YYYY-MM only for precise dates, with the assessment cutoff as the end of ongoing roles. Keep original date strings under protected. Omit unknown fields. The adoption date represents the documented deployment period, not simply when an article was written. Include dated sources and a candidate basis. For credible private use provide internal_confirmation as a separate evidence note. Use architecture=checked only after inspecting the described system. Example using fictional product names, dates and source identifiers
+
+```json
+{"protected":["Example Company"],"requirements":[{"id":"runtime","group":"technical","primary":true,"status":"strong","section":"experience","location":"Example Company, bullet 1","evidence":"Resolved failed connections by rotating SampleRuntime credentials and verifying recovery.","claim_ids":["C1"]}],"terms":[{"present":true,"primary":true}],"parse":[true,true,true,true,true],"claims":[{"id":"C1","employer":"Example Company","technology":"SampleRuntime","start":"2021-03","end":"2023-09","release":"2020-01","release_source":"Sample release record","adoption":"2022-04","adoption_source":"Sample dated employer record","use":"2022-09","candidate_basis":"Example Company, bullet 1","architecture":"checked"}]}
+```
+
+For JSON-only input provide resume_text containing the actual extraction. Use the applied statuses, issues and gate, then perform the human checks. The checker uses supplied evidence and dates. It does not browse, verify source authenticity, discover every technology, understand all English verbs or inspect page geometry. Missing or conflicting data must be resolved before sign-off. Never clear an issue by changing a label alone. Use rubric 0.3 for comparisons and rescore both files if the prior rubric differed.

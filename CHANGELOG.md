@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Added checks for vague wording, practical project evidence, duplicate or near-duplicate bullets and repeated openings. The same rules and local checker ship in the master file and each resume writing and review package.
+- Require an employer and technology review for every role, including unchanged claims. Distinguish public corroboration, credible internal use and unknown adoption.
+- Added an importable plugin archive containing all five workflows, helpers and the blank workbook. Individual ZIPs and the standalone guide remain available.
+- **Scoring change** — practical claims now require a matching passage, action and location. Practical tools and technologies also need linked claim checks. Rebuild old evidence inputs and rescore both versions with rubric 0.3 before comparing changes. ATS parsing and keyword weights are unchanged.
+- Existing installs and downloaded copies need a manual update. Keep private layouts and live workbooks outside the package.
+
 ## 0.2.0
 
 - Added Resume-Review-Suite.md as a standalone release download and at the top level of the full suite archive.

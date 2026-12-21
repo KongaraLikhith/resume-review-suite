@@ -11,6 +11,8 @@ Read `references/writing.md` for evidence and writing, `references/ground-up.md`
 
 Identify the central responsibility, recruiter priorities, required and optional criteria, versions, duration, domain, ownership, leadership and communication. Separate explicit requirements from context. Account for assessment weights, alternatives and exclusions. If the primary focus is WebSphere administration, seek hands-on runtime configuration, diagnosis or recovery as the JD requests. Generic Java development alone is insufficient. Map requirements to dated projects. Show confirmed career evolution without inventing progression.
 
+**Before scoring or delivery**, apply every check in `references/quality.md`. Run `scripts/score.py` on the actual input and any exported revision as directed in `references/validation.md`. If code is unavailable perform the same checks manually. Recheck every existing and proposed employer-specific technology claim. Do not give project credit for generic knowledge claims.
+
 ## Build from career details
 
 Accept free-form notes. Treat the supplied career record as the factual baseline. Keep employer and client identities separate. Preserve each official title, name, project and date string exactly. Use reverse chronological order. Keep the supplied precision and represent overlaps honestly. If only contact details and a timeline are known, create a draft from those facts and ask together for missing titles, actual work, personal tool use and outcomes. Do not invent a project to fill space. No JD is necessary for a general resume.
