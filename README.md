@@ -1,8 +1,21 @@
 # Resume Review Suite
 
-Five independent workflows for candidates and recruiting teams. Start with a job description and a resume. See what the document proves, give the candidate concrete changes, and check the revision before a manager decides whether to submit it.
+**[Download Resume-Review-Suite.md](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.2.0/Resume-Review-Suite.md)** · [Read or copy it here](Resume-Review-Suite.md) · [All downloads](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.2.0)
 
-**v0.1.0 · Preview**   |   [Setup](docs/setup.md)   |   [Releases](https://github.com/KongaraLikhith/resume-review-suite/releases)   |   [Changelog](CHANGELOG.md)   |   [Maintainer guide](CONTRIBUTING.md)
+## Start with one file
+
+1. Attach the downloaded Markdown file in a private AI chat. Add the job description (JD) and a resume for a review, or the JD and career notes for a new draft.
+2. Send **“Follow the attached Resume Review Suite.”**
+
+The guide selects a workflow from your request. To change the default, add “tailor this resume”, “recheck the revision” or “prepare me for a screening call”. For a tracker update, include the latest private workbook and confirm whether the profile was submitted.
+
+No ZIP extraction or installation is needed for this option. If the chat cannot read Markdown attachments, paste the [plain text](https://raw.githubusercontent.com/KongaraLikhith/resume-review-suite/v0.2.0/Resume-Review-Suite.md). Files, rendering and shared workbook updates depend on your chat's tools.
+
+## Alternative for a single task
+
+Download an individual ZIP from [Releases](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.2.0), extract it and attach its `CHAT.md` with your case files. Send “Follow the attached CHAT.md.” This option includes detailed guidance for that workflow. The individual archives also contain their supporting resources for compatible hosts.
+
+**v0.2.0 · Preview**   |   [Setup](docs/setup.md)   |   [Changelog](CHANGELOG.md)   |   [Maintainer guide](CONTRIBUTING.md)
 
 ## Choose a workflow
 
@@ -14,11 +27,9 @@ Five independent workflows for candidates and recruiting teams. Start with a job
 | [Practice](skills/resume-interview-prep/SKILL.md) | JD, resume and any screening focus | A spoken introduction, project walkthrough, role-specific questions and a mock call |
 | [Track](skills/candidate-submission-tracker/SKILL.md) | Management confirmation and the private master workbook | A validated entry, follow-ups and hiring stages through placement or closure |
 
-## Try your first review
+## Example for a recruiter
 
-1. [Download the source](https://github.com/KongaraLikhith/resume-review-suite/archive/refs/heads/main.zip) and extract it, or choose an individual archive from Releases when available.
-2. In ChatGPT, use the installed workflow if available. Otherwise attach the audit folder's `SKILL.md` and files under `references/` or the individual archive's combined `CHAT.md`. Keep candidate files in an approved private conversation.
-3. Add a JD and one resume. Try this request.
+With either option you can give the assistant a specific focus.
 
 > Review this resume against the attached JD. The recruiter emphasized hands-on WebSphere administration. Show where the candidate configured or diagnosed the runtime. Give management a readiness assessment. Give the candidate both scores and specific changes here and in a Word file.
 
@@ -44,7 +55,7 @@ Scores are estimates. A missing mandatory requirement can block readiness even w
 
 An original resume keeps its layout. New builds use a supplied formatting example or your workspace's private layout. Without either, the builder drafts the text and requests formatting instructions. This repository includes no candidate resumes or resume templates.
 
-[Download the blank Excel tracker](skills/candidate-submission-tracker/assets/Submission_Tracker.xlsx) and keep a private copy outside this repository. The main sheet holds 500 entries, 24 columns and no cell formulas. Dashboard calculates follow-ups, pipeline counts and conversions. Record only the resume's stated years of experience. Keep scores and version labels in the review.
+[Download the blank Excel tracker](https://github.com/KongaraLikhith/resume-review-suite/raw/v0.2.0/skills/candidate-submission-tracker/assets/Submission_Tracker.xlsx) and keep a private copy outside this repository. The main sheet holds 500 entries, 24 columns and no cell formulas. Dashboard calculates follow-ups, pipeline counts and conversions. Record only the resume's stated years of experience. Keep scores and version labels in the review.
 
 A READY assessment never creates a row. After management confirms actual submission, the tracker requests missing details and checks for duplicates across vendors. A connected editor can update a shared master with permission. Otherwise use a private local copy. See the [workbook guide](skills/candidate-submission-tracker/references/workbook.md).
 
@@ -58,4 +69,4 @@ python -m unittest discover -s tests -v
 python scripts/package.py
 ```
 
-Use Python 3.11 or newer. Packaging produces five independent archives, the full suite and SHA-256 checksums in `dist/`. Use fictional data in issues, tests and pull requests. Keep all private inputs and results outside this checkout.
+Use Python 3.11 or newer. Packaging produces the standalone Markdown file, five independent archives, the full suite and SHA-256 checksums in `dist/`. Use fictional data in issues, tests and pull requests. Keep all private inputs and results outside this checkout.

@@ -5,6 +5,7 @@ CHANGELOG.md
 CONTRIBUTING.md
 MANIFEST.txt
 README.md
+Resume-Review-Suite.md
 VERSION
 docs/setup.md
 requirements.txt
@@ -42,4 +43,5 @@ skills/resume-tailor/references/layout.md
 skills/resume-tailor/references/validation.md
 skills/resume-tailor/references/writing.md
 skills/resume-tailor/scripts/score.py
+tests/test_downloads.py
 tests/test_suite.py

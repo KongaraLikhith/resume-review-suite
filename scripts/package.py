@@ -28,7 +28,9 @@ def package():
     if len(bundles) != 6:
         raise ValueError('Expected five skills and one suite')
     OUT.mkdir(exist_ok=True)
-    sums = []
+    guide = OUT / 'Resume-Review-Suite.md'
+    guide.write_bytes(bundles['resume-review-suite']['resume-review-suite/' + guide.name])
+    sums = [hashlib.sha256(guide.read_bytes()).hexdigest() + '  ' + guide.name]
     for name, contents in sorted(bundles.items()):
         if name != 'resume-review-suite':
             refs = [value for path, value in contents.items() if '/references/' in path]
@@ -43,7 +45,7 @@ def package():
                 raise ValueError('Archive check failed')
         sums.append(hashlib.sha256(archive.read_bytes()).hexdigest() + '  ' + archive.name)
     (OUT / 'SHA256SUMS').write_text('\n'.join(sums) + '\n', encoding='ascii')
-    print('Built and verified', len(sums), 'archives in dist/')
+    print('Built and verified', len(sums), 'downloads in dist/')
 
 
 if __name__ == '__main__':

@@ -49,4 +49,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.test.outputs.tag }}
         run: |
-          gh release create "$TAG" dist/*.zip dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Resume Review Suite $TAG" --prerelease --generate-notes
+          gh release create "$TAG" dist/Resume-Review-Suite.md dist/*.zip dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Resume Review Suite $TAG" --prerelease --generate-notes
