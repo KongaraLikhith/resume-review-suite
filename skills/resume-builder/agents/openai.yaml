@@ -1,0 +1,4 @@
+interface:
+  display_name: Resume Builder
+  short_description: Build a Word resume from career details and a JD
+  default_prompt: Use $resume-builder to create a resume from my career history, JD and approved layout.

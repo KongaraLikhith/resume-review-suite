@@ -1,0 +1,52 @@
+name: Verify suite
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/package.py
+      - run: cd dist && sha256sum --check SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: dist/
+      - id: version
+        if: github.event_name == 'push'
+        run: |
+          if ! git diff --quiet HEAD^ HEAD -- VERSION; then
+            echo "tag=v$(cat VERSION)" >> "$GITHUB_OUTPUT"
+          fi
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+  preview:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.test.outputs.tag != ''
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+          path: dist
+      - run: cd dist && sha256sum --check SHA256SUMS
+      - name: Publish a versioned preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.test.outputs.tag }}
+        run: |
+          gh release create "$TAG" dist/*.zip dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Resume Review Suite $TAG" --prerelease --generate-notes

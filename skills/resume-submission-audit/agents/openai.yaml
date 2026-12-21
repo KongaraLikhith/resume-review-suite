@@ -1,0 +1,4 @@
+interface:
+  display_name: Resume Submission Audit
+  short_description: Score resumes, revalidate edits and report open changes
+  default_prompt: Use $resume-submission-audit to assess this resume against the JD and revalidate any earlier requested changes.

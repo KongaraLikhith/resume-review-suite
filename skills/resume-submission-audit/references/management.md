@@ -1,0 +1,40 @@
+# Management review and candidate changes
+
+## One JD and one resume
+
+Use an evidence-based document assessment for human review. Do not infer that the candidate lacks a skill because the resume is silent. Do not automatically reject, submit, contact anyone or make an employment decision. Ignore unrelated personal information, name, age, career gaps, addresses and protected characteristics. Assess a job-specific constraint only if explicit, relevant and supported. Identify unknowns separately.
+
+Start with ATS compatibility, JD fit, document readiness and the main reason. Use the matching rules in validation.md. Keep the following visible even when scores look high.
+
+- State whether the current resume documents what the employer emphasized. Identify the strongest relevant project, exact action, demonstrated timeframe and one key missing fact. Show each essential requirement and its evidence location. Mark experience duration unknown unless the actual interval is supported.
+- Map READY to “Ready for manager review”, NEEDS REVIEW to “Hold for clarification or edits” and NOT READY to “Do not submit this version”. Give the smallest next step. Separate a formatting problem from an unmet requirement. If a score is blocked only by an untested file, request the original submitted file, not a new career history.
+- Recommend keep, tailor, rebuild or clarify. Prefer targeted edits for buried evidence. Recommend a ground-up rewrite only if a better verified record exists or the base is structurally unsuitable and a new layout is authorized. A missing mandatory qualification is not resolved by rebuilding.
+- Give up to three decisive verification questions when needed. State exactly what evidence would resolve each hold. Include confidence and the main limit on it. Never call one resume the best of an unseen pool.
+
+## Multiple resumes or revisions
+
+Apply one JD matrix and the same scoring assumptions, date cutoff and equivalence rules for everyone. Keep distinct candidates and versions separate. Use a side-by-side evidence table with document IDs, JD coverage, primary evidence, missing mandatory requirements, uncertainties and next action. Compare documented evidence for the role. Do not make final hiring decisions. Generate a private feedback document for each candidate. Exclude every other candidate and all internal comparisons from each document.
+
+If an earlier review is provided, re-read the revised resume. Use the same requirement IDs, weights and date cutoff unless the JD changed. Show initial and current scores, each old request's resolved, partial or open status, evidence locations and any new issues. Recheck protected details and formatting where applicable. Do not count keyword repetition as newly evidenced work.
+
+## Candidate-facing output
+
+Use the exact same ordered changes in chat and the file. Preserve wording by using one structured input. Write in the second person with a helpful tone. Give the role, one supported strength if available, and a numbered list ordered by priority. Each item names the section or bullet, what to change, why the JD needs it, and either a supported suggested line or a targeted question. Label edits as Clarify, Revise or Optional. State what to return. A confirmation request must not look like an accomplishment ready to paste. Do not require invented percentages or quantified outcomes. If no action is needed, say so in both places. Never invent gaps.
+
+Include estimated ATS and JD scores, supported reasons for deductions and comparable previous scores when available. Exclude manager-only verdicts, speculative credibility concerns, recruiter comments, comparison data, personal contact information and unverified claims from the shareable document. Never include internal content in an output filename. Use unique filenames for each candidate. Keep evidence notes, temporary JSON and generated documents outside the skill directory.
+
+Run `python3 scripts/feedback.py input.json Candidate_Changes.docx` using Python 3 and python-docx. The script writes a fresh DOCX and prints the corresponding chat text. Provide the printed text in the reply and attach the file. Use this input shape, omitting any absent optional fields. The action list can be empty.
+
+```json
+{"role":"Target role","ats":90,"fit":76,"score_note":"The resume lists the server but does not show how you supported it.","strength":"Supported observation","changes":[{"type":"Clarify","section":"Experience, most recent role","action":"Identify the server you personally supported.","reason":"The role requires runtime troubleshooting.","question":"What symptom did you investigate and how did you confirm recovery?"}],"next":"Return the revised resume or answer any open questions."}
+```
+
+For a supported change use the key "suggestion" instead of "question". Only use "Clarify" with a question. Include "sample":true for fictional demonstrations only. Use the requested format when possible. If PDF is requested, convert the DOCX to PDF in a private output directory. If the script cannot run, use available document tools to create matching Word or PDF feedback. Inspect every rendered page and compare extracted text with the chat feedback. Correct clipping, omitted content, wrong contact information or mixed candidates before delivery. If neither file can be produced, deliver the complete chat changes and state the actual limitation.
+
+## Recruiter focus and handoff
+
+Accept an optional recruiter note alongside the JD such as “WebSphere administration is the focus, deployment alone is insufficient.” Capture its source and use it to prioritize proof and follow-ups. Do not turn an informal preference into an automatic disqualifier. If a note conflicts with an explicit requirement, surface the conflict and ask which controls before treating it as settled. Never require a note to start.
+
+When the user asks for a blind first pass, use neutral labels in the management view and omit names, photos, personal links and contact fields from the comparison. Still check whether contact fields parse. Do not promise complete anonymization of a distinctive career history. Use the same evidence standards for all candidates.
+
+On a revision check, pair each action with the previous section and its new location. Candidate feedback should include only unresolved or newly discovered items. A corrected issue should not keep reappearing. For comparable reviews include prior_ats, prior_fit and comparison_valid=true. Supply null for unscorable fields. Omit misleading prior comparisons. Include a short score_note explaining deductions or unavailable checks.

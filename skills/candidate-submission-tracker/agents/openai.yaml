@@ -1,0 +1,4 @@
+interface:
+  display_name: Candidate Submission Tracker
+  short_description: Log confirmed submissions and track them through placement
+  default_prompt: Use $candidate-submission-tracker to check for duplicates and record this confirmed submission in my private Excel workbook.

@@ -1,0 +1,4 @@
+interface:
+  display_name: Resume Interview Prep
+  short_description: Practice recruiter calls, project stories and interviews
+  default_prompt: Use $resume-interview-prep to help me prepare for a recruiter screening call using this JD and resume.

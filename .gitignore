@@ -24,3 +24,4 @@ dist/
 build/
 .DS_Store
 Thumbs.db
+!skills/candidate-submission-tracker/assets/Submission_Tracker.xlsx

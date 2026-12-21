@@ -1,0 +1,4 @@
+interface:
+  display_name: Resume Tailor
+  short_description: Score first, then tailor the best existing resume
+  default_prompt: Use $resume-tailor to score my original resume first, recommend a path and tailor it to this JD.
