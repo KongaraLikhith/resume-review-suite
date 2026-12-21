@@ -1,0 +1,26 @@
+# Candidate data belongs outside the checkout
+private/
+.local/
+inputs/
+outputs/
+*.docx
+*.doc
+*.pdf
+*.rtf
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.json
+*.zip
+*.log
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+.DS_Store
+Thumbs.db
