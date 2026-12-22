@@ -7,7 +7,9 @@ MANIFEST.txt
 README.md
 Resume-Review-Suite.md
 VERSION
+docs/acceptance.md
 docs/setup.md
+plugin.json
 requirements.txt
 scripts/package.py
 skills/candidate-submission-tracker/SKILL.md
@@ -19,6 +21,7 @@ skills/resume-builder/SKILL.md
 skills/resume-builder/agents/openai.yaml
 skills/resume-builder/references/ground-up.md
 skills/resume-builder/references/layout.md
+skills/resume-builder/references/quality.md
 skills/resume-builder/references/validation.md
 skills/resume-builder/references/writing.md
 skills/resume-builder/scripts/score.py
@@ -31,6 +34,7 @@ skills/resume-submission-audit/references/detailed-audit.md
 skills/resume-submission-audit/references/ground-up.md
 skills/resume-submission-audit/references/layout.md
 skills/resume-submission-audit/references/management.md
+skills/resume-submission-audit/references/quality.md
 skills/resume-submission-audit/references/revalidation.md
 skills/resume-submission-audit/references/validation.md
 skills/resume-submission-audit/scripts/feedback.py
@@ -40,8 +44,10 @@ skills/resume-tailor/SKILL.md
 skills/resume-tailor/agents/openai.yaml
 skills/resume-tailor/references/ground-up.md
 skills/resume-tailor/references/layout.md
+skills/resume-tailor/references/quality.md
 skills/resume-tailor/references/validation.md
 skills/resume-tailor/references/writing.md
 skills/resume-tailor/scripts/score.py
 tests/test_downloads.py
+tests/test_quality.py
 tests/test_suite.py

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "resume-review-suite",
+  "version": "0.3.0",
+  "description": "Review and revalidate resumes, build or tailor documents, prepare for interviews and track confirmed submissions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Resume Review Suite",
+        "shortDescription": "Review, build and tailor resumes, practice interviews and track submissions",
+        "longDescription": "Check practical evidence, compare the resume with a job description, prepare candidate feedback, recheck revisions, draft or tailor a resume, practice a screening call and track confirmed submissions using a private workbook.",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/KongaraLikhith/resume-review-suite",
+        "defaultPrompt": [
+          "Review this resume against the attached job description and give me candidate feedback.",
+          "Tailor my resume for this role while preserving the original layout.",
+          "Help me prepare for a screening call using my resume and job description."
+        ]
+      }
+    }
+  }
+}

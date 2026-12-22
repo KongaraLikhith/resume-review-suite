@@ -1,6 +1,6 @@
 # Resume Review Suite
 
-**[Download Resume-Review-Suite.md](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.2.0/Resume-Review-Suite.md)** · [Read or copy it here](Resume-Review-Suite.md) · [All downloads](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.2.0)
+**[Download Resume-Review-Suite.md](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.0/Resume-Review-Suite.md)** · [Read or copy it here](Resume-Review-Suite.md) · [Plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.0/resume-review-suite-plugin-v0.3.0.zip) · [All downloads](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.3.0)
 
 ## Start with one file
 
@@ -9,13 +9,17 @@
 
 The guide selects a workflow from your request. To change the default, add “tailor this resume”, “recheck the revision” or “prepare me for a screening call”. For a tracker update, include the latest private workbook and confirm whether the profile was submitted.
 
-No ZIP extraction or installation is needed for this option. If the chat cannot read Markdown attachments, paste the [plain text](https://raw.githubusercontent.com/KongaraLikhith/resume-review-suite/v0.2.0/Resume-Review-Suite.md). Files, rendering and shared workbook updates depend on your chat's tools.
+No ZIP extraction or installation is needed for this option. If the chat cannot read Markdown attachments, paste the [plain text](https://raw.githubusercontent.com/KongaraLikhith/resume-review-suite/v0.3.0/Resume-Review-Suite.md). Files, rendering and shared workbook updates depend on your chat's tools.
+
+## Install all five workflows
+
+On ChatGPT web, open **Plugins → Add ZIP file** if your account has that option. Choose the [Plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.0/resume-review-suite-plugin-v0.3.0.zip) without extracting it. Follow the review and installation prompts. Open a new chat and ask for a review. Upload the dedicated plugin ZIP here. The full source download is for development. To update an older import, select **Upload new version** if available. See [OpenAI’s import instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
 ## Alternative for a single task
 
-Download an individual ZIP from [Releases](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.2.0), extract it and attach its `CHAT.md` with your case files. Send “Follow the attached CHAT.md.” This option includes detailed guidance for that workflow. The individual archives also contain their supporting resources for compatible hosts.
+Download an individual ZIP from [Releases](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.3.0), extract it and attach its `CHAT.md` with your case files. Send “Follow the attached CHAT.md.” This option includes detailed guidance for that workflow. The individual archives also contain their supporting resources for compatible hosts.
 
-**v0.2.0 · Preview**   |   [Setup](docs/setup.md)   |   [Changelog](CHANGELOG.md)   |   [Maintainer guide](CONTRIBUTING.md)
+**v0.3.0 · Preview**   |   [Setup](docs/setup.md)   |   [Changelog](CHANGELOG.md)   |   [Maintainer guide](CONTRIBUTING.md)
 
 ## Choose a workflow
 
@@ -39,6 +43,12 @@ When the candidate replies, add the revised document to the same private case.
 
 See [individual, project and cross-platform setup](docs/setup.md) for more prompts, model selection and capabilities.
 
+## What changed in v0.3.0
+
+“Knowledge of SQL” can match a search term. A hands-on SQL requirement needs an example of a query, change or diagnosis tied to a project. The suite checks vague phrasing, repeated bullets, role and version dates, company evidence and what the candidate personally did. When facts are missing, it asks for one concrete example.
+
+The local checker scans DOCX and text. The assistant still needs to verify source quality, interview answers, visual formatting and whether the passage actually proves the requirement. Review the [test cases](docs/acceptance.md) before using the suite with live records.
+
 ## Read the results
 
 **ATS compatibility** estimates visible terminology and file readability. **JD match** measures evidence of the requested work. A product in a skills list can count for terminology while earning zero credit for hands-on administration. The [rubric](skills/resume-submission-audit/references/validation.md) defines each weight and the five parsing checks. Without an inspectable file, the full ATS estimate is unavailable.
@@ -55,7 +65,7 @@ Scores are estimates. A missing mandatory requirement can block readiness even w
 
 An original resume keeps its layout. New builds use a supplied formatting example or your workspace's private layout. Without either, the builder drafts the text and requests formatting instructions. This repository includes no candidate resumes or resume templates.
 
-[Download the blank Excel tracker](https://github.com/KongaraLikhith/resume-review-suite/raw/v0.2.0/skills/candidate-submission-tracker/assets/Submission_Tracker.xlsx) and keep a private copy outside this repository. The main sheet holds 500 entries, 24 columns and no cell formulas. Dashboard calculates follow-ups, pipeline counts and conversions. Record only the resume's stated years of experience. Keep scores and version labels in the review.
+[Download the blank Excel tracker](https://github.com/KongaraLikhith/resume-review-suite/raw/v0.3.0/skills/candidate-submission-tracker/assets/Submission_Tracker.xlsx) and keep a private copy outside this repository. The main sheet holds 500 entries, 24 columns and no cell formulas. Dashboard calculates follow-ups, pipeline counts and conversions. Record only the resume's stated years of experience. Keep scores and version labels in the review.
 
 A READY assessment never creates a row. After management confirms actual submission, the tracker requests missing details and checks for duplicates across vendors. A connected editor can update a shared master with permission. Otherwise use a private local copy. See the [workbook guide](skills/candidate-submission-tracker/references/workbook.md).
 
@@ -69,4 +79,4 @@ python -m unittest discover -s tests -v
 python scripts/package.py
 ```
 
-Use Python 3.11 or newer. Packaging produces the standalone Markdown file, five independent archives, the full suite and SHA-256 checksums in `dist/`. Use fictional data in issues, tests and pull requests. Keep all private inputs and results outside this checkout.
+Use Python 3.11 or newer. Packaging produces the standalone Markdown file, five independent archives, the plugin ZIP, the full suite and SHA-256 checksums in `dist/`. Use fictional data in issues, tests and pull requests. Keep all private inputs and results outside this checkout.
