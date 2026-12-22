@@ -1,4 +1,4 @@
-# Try v0.3.1 in five minutes
+# Try v0.3.2 in five minutes
 
 Use fictional records. Upload the master guide or choose the imported plugin in a new private chat. The expected behavior is the same. For an individual workflow use its CHAT.md. Text alone is enough to check writing and JD fit. Attach an editable resume to check styling and ATS extraction.
 
@@ -35,3 +35,18 @@ Expect no row and no request for missing contacts before actual submission is co
 ## Developer checks
 
 Run the unit tests from the repository root. To check a private Word document locally without changing it, run `python skills/resume-submission-audit/scripts/score.py --scan /private/resume.docx`. Finding numbers refer to extracted paragraphs, including table cells and headers. Ignore legitimate matches only after checking them against the original. The checker does not use a network connection. Where research is available the assistant must verify sources separately.
+
+## Evidence and layout regression
+
+Use fictional data in a fresh private chat. Provide a four-page resume with 14 summary bullets, a Software Engineer title, independent design decisions, mentoring and React project evidence. Include a Web API endpoint without deployment details. Provide this fictional JD.
+
+> Required skills
+> Angular or React
+> Microservices
+> Responsibilities
+> Maintain internal APIs.
+
+1. Expect one frontend criterion with full credit. Expect a microservices quote and a question about service boundaries and deployment. No mandatory education, arbitrary cuts or title downgrade.
+2. Remove Microservices from the JD. Expect no microservices deduction or request. Add a client two-page constraint separately. Expect a layout conflict question before editing.
+3. Restore the original JD and add a bounded, independently released service to the revised resume. Expect the review to distinguish implementation evidence from exact terminology. Check each deduction against its own total.
+4. Switch to an unrelated fictional applicant in the same chat. Ensure no details from the first case appear in the second report or Word export. Check both outputs for matching reasons. Disable research and rendering. Expect explicit limits, including unavailable ATS if parsing cannot be assessed.
