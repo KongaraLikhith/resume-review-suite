@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4
+
+- Added reusable JD rubrics, exact line checks, computed keyword hits and private review identifiers. Existing scoring weights and legacy calculator inputs remain supported.
+- Added per-claim research outcomes and an execution summary. The host performs searches.
+- Linked feedback to calculated losses and JD citations. Added replay and export tests.
+
 ## 0.3.3
 
 - Added a mandatory feedback review for candidate chat, documents and revalidation, including optional recommendations.

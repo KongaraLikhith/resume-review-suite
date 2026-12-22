@@ -4,6 +4,8 @@ Attach this file in a private AI chat alongside the job description (JD) and a r
 
 Before sending feedback apply the mandatory final feedback check below, including to optional advice.
 
+For every live score, freeze the JD criteria before reading candidate evidence. Reuse the saved rubric, run the reproducible review protocol, and report verification coverage to management. When browsing is available actually research every employer and tool pairing. Include exact JD quotes and resume locations for deductions in both chat and candidate documents. Never issue an unexplained score or claim a lookup was performed without evidence.
+
 ## Choose the task
 
 Follow these instructions when the user requests this suite. Work from the user's goal and the files in this case. No menu, command or second instruction file is required. Ask one concise question only when needed to resolve ambiguity or collect missing facts.
@@ -133,6 +135,23 @@ Use one of the following stages. Each update appends a dated note in Comments an
 
 ## Optional local checks for environments with code execution
 
+### Reproducible review protocol
+
+For live assessments use the frozen review path. Legacy single-input examples below are arithmetic demonstrations only. Work privately. The assistant prepares the files. Never ask a candidate for JSON.
+
+1. Read the JD first. Use one stable lowercase ID per distinct competency. Consolidate repeated wording and explicit OR alternatives, split AND requirements, exclude inferred and optional items. Classify explicit job technologies as technical, supporting tools as tools, responsibilities as duties, minimum duration as experience, sector as domain, education as credentials and preferences as preferred. Do not score the same competency again under duties. Set required from explicit wording. Select up to three primary criteria only from stated priorities or central duties. Record the reason. Default to ordinary weight when unclear. Explicit numeric overrides need weight_quote. Use only approved aliases or complete interchangeable options in a terms list. Empty terms exclude that criterion from keyword scoring. Preserve punctuation in product names.
+2. Run python score.py --freeze < plan.json > rubric.json before grading evidence. Example plan on a single JD line
+
+    {"jd_text":"Required: Angular or React","criteria":[{"id":"frontend","line":1,"quote":"Angular or React","group":"technical","required":true,"terms":["Angular","React"]}]}
+
+3. Reuse the identical rubric for this requisition and all revisions. Store it with the private case or return it privately to management for reuse. Never send the case ledger to the candidate. If unavailable in a new chat, disclose fresh extraction and do not assert comparability. If requirements change, freeze a new rubric and rescore both versions. Compare rubric_id first, then case_id and per-row evidence to explain drift.
+4. Check actual browsing access. When available research every listed employer and technology during the claimed period before delivery. Use only public company and product details in queries. In each claim record research with query, finding and result (corroborated, inconclusive or blocked). For corroborated use release_source and adoption_source URLs, release and adoption months, plus research.release_published and research.adoption_published in YYYY-MM-DD. Read the dated sources and distinguish publication from actual use. An unsuccessful search is inconclusive. A failed tool call is blocked. With browsing unavailable or restricted record limitation. Never manufacture a lookup. The calculator checks supplied records and does not browse.
+5. Run python score.py --review rubric.json < case.json > review.json using actual extracted text. Example with unknown parsing
+
+    {"resume_text":"Skills: React","evidence":{"frontend":{"status":"keyword only","evidence":"Skills: React","location":"Skills"}},"claims":[],"no_claims_reason":"No employer attribution","browsing":"unavailable","limitation":"No web tool","parse":[null,null,null,null,null],"layout":"unavailable"}
+
+Use evidence keyed by criterion ID with status and the evidence fields below or alternatives. Include searched with actual sections searched for absent evidence. Pass layout as checked, failed or unavailable and parse_notes keyed by failed check name. Review every matched term for context. Only use the resume's visible reading order. Report execution to management, including rubric ID, case ID, checked and unresolved claim counts, dated sources, timeline and architecture limits, parsing results, rendered layout and manual steps. For every deduction show the exact JD quote and line plus resume excerpt and location or sections searched. Parsing defects use the actual location. Give one clear sentence per loss. If execution is unavailable do the same review manually and label the scores manual and non-replayed. Do not imply reproducibility across independent model extractions.
+
 ### Traceable scoring
 
 For live reviews supply jd_text and each row’s exact jd_quote and jd_location. A failed citation check requires correcting the evidence before scoring. Older illustrative inputs without jd_text skip that check. Verify the location and meaning manually. Set required explicitly on each row. Keep optional and inferred items outside scoring. Use one unique ID per requirement and one per term group.
@@ -161,6 +180,8 @@ For JSON-only input provide resume_text containing the actual extraction. Use th
 ```python
 """Calculate evidence-based JD fit and independent ATS estimates from JSON on stdin."""
 import json
+import hashlib
+from datetime import date
 import math
 import sys
 
@@ -385,6 +406,164 @@ def coverage(pairs):
     return sum(v*w for v, w in pairs)/sum(w for _, w in pairs) if pairs else None
 
 
+def fingerprint(value):
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
+def freeze(plan):
+    """Build a candidate-independent, reusable rubric from reviewed JD clauses."""
+    jd = plan["jd_text"]
+    rows = []
+    ids, names = set(), set()
+    for raw in plan["criteria"]:
+        if set(raw) - {"id", "group", "line", "quote", "required", "primary", "weight",
+                       "terms", "knowledge_requirement", "hands_on", "weight_quote"}:
+            raise ValueError("Only JD criteria belong in a rubric")
+        key, line, quote = raw["id"], raw["line"], raw["quote"]
+        if not re.fullmatch(r"[a-z][a-z0-9_-]*", key) or key in ids:
+            raise ValueError("Use stable unique criterion IDs")
+        ids.add(key)
+        if (type(line) is not int or not 1 <= line <= len(jd.splitlines())
+                or not quote.strip() or quote not in jd.splitlines()[line-1]):
+            raise ValueError("Check exact JD quote and one-based line for " + key)
+        group = raw["group"]
+        if group not in WEIGHTS or type(raw["required"]) is not bool:
+            raise ValueError("Specify group and required status")
+        if group == "preferred" and raw["required"]:
+            raise ValueError("Preferred items cannot be mandatory")
+        primary = raw.get("primary", False)
+        if type(primary) is not bool or (group == "preferred" and primary):
+            raise ValueError("Invalid primary flag")
+        weight = raw.get("weight", 2 if primary else 1)
+        if type(weight) not in (float, int) or not math.isfinite(weight) or weight <= 0:
+            raise ValueError("Invalid criterion weight")
+        if "weight" in raw:
+            source = raw.get("weight_quote", "")
+            if not source.strip() or source not in jd or not any(
+                    float(x) == weight for x in re.findall(r"\d+(?:\.\d+)?", source)):
+                raise ValueError("Explicit weights require a matching JD quote")
+        terms = raw.get("terms", [])
+        if not isinstance(terms, list):
+            raise ValueError("Use a list of approved terms")
+        for term in terms:
+            if not isinstance(term, str) or not normalized(term) or normalized(term) in names:
+                raise ValueError("Remove duplicate or empty ATS terms")
+            names.add(normalized(term))
+        if raw.get("knowledge_requirement") and raw["knowledge_requirement"] not in quote:
+            raise ValueError("Quote the knowledge exception")
+        rows.append(dict(raw, terms=sorted(terms), primary=primary))
+    if not rows:
+        raise ValueError("No JD criteria")
+    result = dict(jd_text=jd, criteria=sorted(rows, key=lambda r: r["id"]), rubric="0.3")
+    return dict(result, rubric_id=fingerprint(result))
+
+
+def research(data):
+    claims = data.get("claims", [])
+    mode = data.get("browsing")
+    if mode not in ("available", "unavailable", "restricted"):
+        raise ValueError("Declare browsing availability")
+    if mode != "available" and not data.get("limitation", "").strip():
+        raise ValueError("Explain the research limitation")
+    if not claims and not data.get("no_claims_reason", "").strip():
+        raise ValueError("Inventory claims or explain why none apply")
+    log = {}
+    for claim in claims:
+        entry = claim.get("research", {})
+        if mode != "available":
+            log[claim["id"]] = mode
+            continue
+        result = entry.get("result")
+        if result not in ("corroborated", "inconclusive", "blocked"):
+            raise ValueError("Missing research outcome for " + claim["id"])
+        if not entry.get("query", "").strip() or not entry.get("finding", "").strip():
+            raise ValueError("Record the public query and finding")
+        if result == "corroborated":
+            if not (claim.get("adoption") and claim.get("adoption_source")
+                    and claim.get("release") and claim.get("release_source")):
+                raise ValueError("Missing dated adoption or release evidence")
+            for field in ("release", "adoption"):
+                if not re.fullmatch(r"https?://[^\s]+", claim[field+"_source"]):
+                    raise ValueError("Use a source URL")
+                date.fromisoformat(entry[field+"_published"])
+            if any(i["code"] == "unverified_adoption" for i in check_claims([dict(
+                    claim, internal_confirmation=False)])[1]):
+                raise ValueError("Adoption outside the documented window")
+        elif claim.get("adoption") or claim.get("adoption_source"):
+            raise ValueError("Separate unverified and public adoption evidence")
+        log[claim["id"]] = result
+    return log
+
+
+def review(frozen, data):
+    plan = freeze(frozen)
+    if plan != frozen:
+        raise ValueError("Rubric drift detected. Restore the saved rubric.")
+    if set(data) - {"resume_text", "evidence", "claims", "protected", "parse", "browsing",
+                    "limitation", "no_claims_reason", "layout", "parse_notes"}:
+        raise ValueError("Case inputs cannot override the rubric")
+    evidence, text = data["evidence"], data["resume_text"]
+    if not text.strip() or set(evidence) != {r["id"] for r in plan["criteria"]}:
+        raise ValueError("Supply the resume and exactly one assessment per criterion")
+    log = research(data)
+    rows, terms, trace = [], [], {}
+    visible = normalized(text)
+    for rule in plan["criteria"]:
+        key = rule["id"]
+        ev = evidence[key]
+        if set(ev) - {"status", "evidence", "location", "claim_ids", "section", "alternatives", "searched"}:
+            raise ValueError("Evidence cannot change weights or requirements")
+        row = {k: v for k, v in rule.items() if k not in ("terms", "line", "quote", "weight_quote")}
+        row.update(jd_quote=rule["quote"], jd_location="JD line "+str(rule["line"]), **ev)
+        rows.append(row)
+        found = [term for term in rule["terms"] if re.search(
+            r"(?<!\w)" + re.escape(normalized(term)) + r"(?!\w)", visible)]
+        if rule["terms"]:
+            terms.append(dict(id=key, present=bool(found), weight=row.get("weight", 2 if row["primary"] else 1)))
+        trace[key] = dict(jd_quote=rule["quote"], jd_location=row["jd_location"], matched_terms=found)
+    result = calculate(dict(data, requirements=rows, terms=terms, jd_text=plan["jd_text"]))
+    for row in rows:
+        key = row["id"]
+        chosen = row["alternatives"][result["choices"][key]] if "alternatives" in row else row
+        passage = chosen.get("evidence", "")
+        location = chosen.get("location", "")
+        if passage:
+            if not location.strip() or passage not in text:
+                raise ValueError("Check resume excerpt and location for " + key)
+        elif not row.get("searched", "").strip() or STATUS[result["applied"][key]]:
+            raise ValueError("Record the actual evidence or sections searched for " + key)
+        trace[key].update(resume_quote=passage, location=location if passage else row["searched"])
+    for group in ("ats", "jd"):
+        for index, item in enumerate(result["breakdown"][group] or []):
+            if group == "ats" and index >= len(terms):
+                if item["lost"] and not data.get("parse_notes", {}).get(item["id"], "").strip():
+                    raise ValueError("Locate the parsing failure")
+                item["location"] = data.get("parse_notes", {}).get(item["id"])
+            else:
+                item.update(trace[item["id"]])
+    layout = data.get("layout", "unavailable")
+    if layout not in ("checked", "unavailable", "failed"):
+        raise ValueError("Invalid rendered layout status")
+    if layout == "failed":
+        result["gate"] = "NOT READY"
+    if layout != "checked" or any(v in ("blocked", "restricted", "unavailable") for v in log.values()):
+        result["issues"].append({"code": "incomplete_review"})
+        if result["gate"] == "MANUAL CHECKS REQUIRED":
+            result["gate"] = "NEEDS REVIEW"
+    verified = list(log.values()).count("corroborated")
+    adoption = ("not applicable" if not log else "unavailable" if data["browsing"] != "available"
+                else "verified" if verified == len(log) else "partial" if verified else "unverified")
+    result.update(rubric_id=plan["rubric_id"], case_id=fingerprint(data), adoption=adoption,
+                  execution=dict(method="calculator", criteria=len(rows), term_groups=len(terms),
+                                 parsing=data.get("parse"), layout=layout, browsing=data["browsing"],
+                                 limitation=data.get("limitation"), research=log, corroborated=verified,
+                                 architecture=sum(c.get("architecture") == "checked" for c in data.get("claims", [])),
+                                 chronology_flags=[i for i in result["issues"] if "claim" in i]))
+    result["review_id"] = fingerprint(result)
+    return result
+
+
 def calculate(data):
     text = data.get("resume_text", "")
     checked, issues = check_claims(data.get("claims", []))
@@ -486,8 +665,14 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--scan", help="Scan a DOCX or text file without a JD")
     mode.add_argument("--resume", help="Cross-check JSON evidence from stdin against this file")
+    mode.add_argument("--freeze", action="store_true", help="Freeze JD criteria from stdin")
+    mode.add_argument("--review", help="Grade a private case against a frozen rubric")
     args = parser.parse_args()
-    if args.scan:
+    if args.freeze:
+        result = freeze(json.load(sys.stdin))
+    elif args.review:
+        result = review(json.loads(Path(args.review).read_text(encoding="utf-8")), json.load(sys.stdin))
+    elif args.scan:
         result = {"issues": scan(read_resume(args.scan))}
     else:
         payload = json.load(sys.stdin)

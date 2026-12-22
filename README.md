@@ -1,6 +1,6 @@
 # Resume Review Suite
 
-**[Download Resume-Review-Suite.md](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.3/Resume-Review-Suite.md)** · [Read or copy it here](Resume-Review-Suite.md) · [ChatGPT plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.3/resume-review-suite-plugin-v0.3.3.zip) · [Claude plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.3/resume-review-suite-claude-v0.3.3.zip) · [All downloads](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.3.3)
+**[Download Resume-Review-Suite.md](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.4/Resume-Review-Suite.md)** · [Read or copy it here](Resume-Review-Suite.md) · [ChatGPT plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.4/resume-review-suite-plugin-v0.3.4.zip) · [Claude plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.4/resume-review-suite-claude-v0.3.4.zip) · [All downloads](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.3.4)
 
 ## Start with one file
 
@@ -9,19 +9,19 @@
 
 The guide selects a workflow from your request. To change the default, add “tailor this resume”, “recheck the revision” or “prepare me for a screening call”. For a tracker update, include the latest private workbook and confirm whether the profile was submitted.
 
-No ZIP extraction or installation is needed for this option. If the chat cannot read Markdown attachments, paste the [plain text](https://raw.githubusercontent.com/KongaraLikhith/resume-review-suite/v0.3.3/Resume-Review-Suite.md). Files, rendering and shared workbook updates depend on your chat's tools.
+No ZIP extraction or installation is needed for this option. If the chat cannot read Markdown attachments, paste the [plain text](https://raw.githubusercontent.com/KongaraLikhith/resume-review-suite/v0.3.4/Resume-Review-Suite.md). Files, rendering and shared workbook updates depend on your chat's tools.
 
 ## Install all five workflows
 
-In Claude, open **Plugins → Upload a plugin**. Select the unopened [Claude plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.3/resume-review-suite-claude-v0.3.3.zip) and click **Upload**. After installation, start a new chat with a fictional resume and job description and ask for a review. The standalone Markdown file is for chat attachments.
+In Claude, open **Plugins → Upload a plugin**. Select the unopened [Claude plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.4/resume-review-suite-claude-v0.3.4.zip) and click **Upload**. After installation, start a new chat with a fictional resume and job description and ask for a review. The standalone Markdown file is for chat attachments.
 
-On ChatGPT web, open **Plugins → Add ZIP file** if your account has that option. Choose the [ChatGPT plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.3/resume-review-suite-plugin-v0.3.3.zip) without extracting it. Follow the review and installation prompts. Open a new chat and ask for a review. Upload the dedicated plugin ZIP here. The full source download is for development. To update an older import, select **Upload new version** if available. See [OpenAI’s import instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+On ChatGPT web, open **Plugins → Add ZIP file** if your account has that option. Choose the [ChatGPT plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.4/resume-review-suite-plugin-v0.3.4.zip) without extracting it. Follow the review and installation prompts. Open a new chat and ask for a review. Upload the dedicated plugin ZIP here. The full source download is for development. To update an older import, select **Upload new version** if available. See [OpenAI’s import instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
 ## Alternative for a single task
 
-Download an individual ZIP from [Releases](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.3.3), extract it and attach its `CHAT.md` with your case files. Send “Follow the attached CHAT.md.” This option includes detailed guidance for that workflow. The individual archives also contain their supporting resources for compatible hosts.
+Download an individual ZIP from [Releases](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.3.4), extract it and attach its `CHAT.md` with your case files. Send “Follow the attached CHAT.md.” This option includes detailed guidance for that workflow. The individual archives also contain their supporting resources for compatible hosts.
 
-**v0.3.3 · Preview**   |   [Setup](docs/setup.md)   |   [Changelog](CHANGELOG.md)   |   [Maintainer guide](CONTRIBUTING.md)
+**v0.3.4 · Preview**   |   [Setup](docs/setup.md)   |   [Changelog](CHANGELOG.md)   |   [Maintainer guide](CONTRIBUTING.md)
 
 ## Choose a workflow
 
@@ -45,7 +45,11 @@ When the candidate replies, add the revised document to the same private case.
 
 See [individual, project and cross-platform setup](docs/setup.md) for more prompts, model selection and capabilities.
 
-## What changed in v0.3.3
+## What changed in v0.3.4
+
+For repeat reviews, keep the private JD rubric and reuse it with the same posting. A saved rubric fixes the criteria and weights. The calculator derives term hits from the extracted text. Management receives the review identifiers, research coverage and unresolved checks. Candidate feedback can use the same calculation directly. See the [review protocol](skills/resume-submission-audit/references/validation.md) and [feedback example](skills/resume-submission-audit/references/management.md).
+
+The same rubric and structured evidence give repeatable calculations. Fresh model assessments, document extraction and search results can vary. The host must provide browsing for public research. Keep case files, research and review JSON out of source control.
 
 Candidate feedback now goes through a final review, including optional advice. The Word exporter requires evidence for changes, employer verification status and balanced score deductions. It compares the generated text with the chat copy before saving. The private JSON format changed. See the [updated example](skills/resume-submission-audit/references/management.md). Hosts that cannot execute Python rely on manual checks. Model compliance and source accuracy still need review.
 
@@ -71,7 +75,7 @@ Scores are estimates. A missing mandatory requirement can block readiness even w
 
 An original resume keeps its layout. New builds use a supplied formatting example or your workspace's private layout. Without either, the builder drafts the text and requests formatting instructions. This repository includes no candidate resumes or resume templates.
 
-[Download the blank Excel tracker](https://github.com/KongaraLikhith/resume-review-suite/raw/v0.3.3/skills/candidate-submission-tracker/assets/Submission_Tracker.xlsx) and keep a private copy outside this repository. The main sheet holds 500 entries, 24 columns and no cell formulas. Dashboard calculates follow-ups, pipeline counts and conversions. Record only the resume's stated years of experience. Keep scores and version labels in the review.
+[Download the blank Excel tracker](https://github.com/KongaraLikhith/resume-review-suite/raw/v0.3.4/skills/candidate-submission-tracker/assets/Submission_Tracker.xlsx) and keep a private copy outside this repository. The main sheet holds 500 entries, 24 columns and no cell formulas. Dashboard calculates follow-ups, pipeline counts and conversions. Record only the resume's stated years of experience. Keep scores and version labels in the review.
 
 A READY assessment never creates a row. After management confirms actual submission, the tracker requests missing details and checks for duplicates across vendors. A connected editor can update a shared master with permission. Otherwise use a private local copy. See the [workbook guide](skills/candidate-submission-tracker/references/workbook.md).
 
