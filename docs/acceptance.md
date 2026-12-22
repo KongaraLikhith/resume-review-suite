@@ -1,4 +1,4 @@
-# Try v0.3.0 in five minutes
+# Try v0.3.1 in five minutes
 
 Use fictional records. Upload the master guide or choose the imported plugin in a new private chat. The expected behavior is the same. For an individual workflow use its CHAT.md. Text alone is enough to check writing and JD fit. Attach an editable resume to check styling and ATS extraction.
 

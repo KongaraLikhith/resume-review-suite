@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "resume-review-suite",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Review and revalidate resumes, build or tailor documents, prepare for interviews and track confirmed submissions.",
   "extensions": {
     "com.openai": {

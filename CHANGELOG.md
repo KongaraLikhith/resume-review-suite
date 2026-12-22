@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- Added a dedicated Claude plugin ZIP with all five workflows and the blank tracker. Fixed the missing Claude manifest for plugin uploads.
+- Added download links and a packaging test that checks each skill and its supporting files. The scoring rules are unchanged.
+
 ## 0.3.0
 
 - Added checks for vague wording, practical project evidence, duplicate or near-duplicate bullets and repeated openings. The same rules and local checker ship in the master file and each resume writing and review package.

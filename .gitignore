@@ -26,3 +26,4 @@ build/
 Thumbs.db
 !skills/candidate-submission-tracker/assets/Submission_Tracker.xlsx
 !/plugin.json
+!/.claude-plugin/plugin.json

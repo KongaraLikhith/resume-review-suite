@@ -1,5 +1,6 @@
 """Exercise both the one-file and individual workflow downloads."""
 import hashlib
+import json
 import re
 import subprocess
 import sys
@@ -31,6 +32,7 @@ class Downloads(unittest.TestCase):
             contents = (ROOT / path).read_text()
             self.assertIn(f'/releases/download/v{VERSION}/{GUIDE}', contents)
             self.assertIn('CHAT.md', contents)
+            self.assertIn(f'/releases/download/v{VERSION}/resume-review-suite-claude-v{VERSION}.zip', contents)
             for version in re.findall(r'/(?:download|tag|raw|resume-review-suite)/v([0-9.]+)', contents):
                 self.assertEqual(version, VERSION)
         self.assertIn('dist/' + GUIDE, (ROOT / '.github/workflows/verify.yml').read_text())
@@ -56,7 +58,20 @@ class Downloads(unittest.TestCase):
                     for ref in skill.parent.glob('references/*.md'):
                         self.assertIn(ref.read_bytes(), chat)
             checks = (output / 'SHA256SUMS').read_text().splitlines()
-            self.assertEqual(len(checks), 8)
+            self.assertEqual(len(checks), 9)
+            with ZipFile(output / f'resume-review-suite-claude-v{VERSION}.zip') as claude:
+                manifest = '.claude-plugin/plugin.json'
+                meta = json.loads(claude.read(manifest))
+                self.assertEqual(meta['name'], 'resume-review-suite')
+                self.assertEqual(meta['version'], VERSION)
+                expected = {p for p in (ROOT / 'MANIFEST.txt').read_text().splitlines()
+                            if p.startswith('skills/') and not p.endswith('/agents/openai.yaml')}
+                self.assertEqual(set(claude.namelist()), expected | {manifest})
+                for p in expected:
+                    self.assertEqual(claude.read(p), (ROOT / p).read_bytes())
+                    if p.endswith('/SKILL.md'):
+                        self.assertTrue(claude.read(p).startswith(b'---\nname: '))
+
             with ZipFile(output / f'resume-review-suite-plugin-v{VERSION}.zip') as plugin:
                 files = {p for p in (ROOT / 'MANIFEST.txt').read_text().splitlines()
                          if p.startswith('skills/')} | {'plugin.json'}
