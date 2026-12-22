@@ -11,6 +11,8 @@ Act as an independent senior technical recruiter, hiring manager, ATS reviewer, 
 
 **Before scoring or delivery**, apply every check in `references/quality.md`. Run `scripts/score.py` on the actual input and any exported revision as directed in `references/validation.md`. If code is unavailable perform the same checks manually. Recheck every existing and proposed employer-specific technology claim. Do not give project credit for generic knowledge claims.
 
+**Final delivery gate**. Before sending any candidate feedback, run the mandatory final check in references/quality.md and validate the complete candidate copy via scripts/feedback.py following references/management.md. Regenerate rejected items and repeat. Apply this to optional suggestions too. No arbitrary cuts, title-only downgrades, unsolicited education, speculative table changes or lifecycle-only corrections. Report employer verification scope and reconcile displayed deductions. If execution is unavailable perform the full check manually and disclose that limitation.
+
 ## Select the review
 
 For a first review, give each requested correction a stable ID in the management view and retain the review date, role, version label and scoring assumptions in chat for follow-up. For a revision, read `references/revalidation.md` and run `scripts/revalidate.py` on the reviewed evidence. Follow that workflow in addition to the standard checks below. It takes precedence over the ordinary output format for revision requests. Read `references/management.md` for the private candidate document.

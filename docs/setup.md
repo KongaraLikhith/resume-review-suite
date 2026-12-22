@@ -2,7 +2,7 @@
 
 ## Option 1 · One file for every task
 
-[Download Resume-Review-Suite.md](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.2/Resume-Review-Suite.md). In a private chat, attach it with the JD and a resume or career notes. Send **“Follow the attached Resume Review Suite.”** Use the [readable copy](../Resume-Review-Suite.md) if you prefer to paste the instructions.
+[Download Resume-Review-Suite.md](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.3/Resume-Review-Suite.md). In a private chat, attach it with the JD and a resume or career notes. Send **“Follow the attached Resume Review Suite.”** Use the [readable copy](../Resume-Review-Suite.md) if you prefer to paste the instructions.
 
 - A resume and JD start a review. Say “tailor it” to request a rewrite.
 - Career details and a JD start a new draft. Supply an approved layout for a finished Word file.
@@ -14,17 +14,17 @@ A file attachment applies to that conversation. The guide includes an optional l
 
 ## Option 2 · Individual CHAT.md files
 
-Download one of the [five individual workflow ZIPs](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.3.2). Extract the ZIP and attach its `CHAT.md` with the case files. Send **“Follow the attached CHAT.md.”** The full source archive contains the master Markdown file and the source workflows. The individual ZIPs provide the generated `CHAT.md` files.
+Download one of the [five individual workflow ZIPs](https://github.com/KongaraLikhith/resume-review-suite/releases/tag/v0.3.3). Extract the ZIP and attach its `CHAT.md` with the case files. Send **“Follow the attached CHAT.md.”** The full source archive contains the master Markdown file and the source workflows. The individual ZIPs provide the generated `CHAT.md` files.
 
 If your host supports importing a skill, use the complete individual package or extracted directory in the accepted format. Keep its resources beside `SKILL.md`. Start a new session and request it by name.
 
 ## Option 3 · ChatGPT plugin
 
-Download the [Plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.2/resume-review-suite-plugin-v0.3.2.zip). On ChatGPT web use **Plugins → Add ZIP file** where available. Import the unopened ZIP. Check for all five workflows, then try a fictional case in a new chat. If a previous version is installed, use **Upload new version** where offered. A downloaded copy cannot update itself. Permissions vary by workspace. If import is unavailable use the standalone file or an individual workflow. See [the official upload guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+Download the [Plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.3/resume-review-suite-plugin-v0.3.3.zip). On ChatGPT web use **Plugins → Add ZIP file** where available. Import the unopened ZIP. Check for all five workflows, then try a fictional case in a new chat. If a previous version is installed, use **Upload new version** where offered. A downloaded copy cannot update itself. Permissions vary by workspace. If import is unavailable use the standalone file or an individual workflow. See [the official upload guide](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
 ## Option 4 · Claude plugin
 
-In Claude, open **Plugins → Upload a plugin**. Select the unopened [Claude plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.2/resume-review-suite-claude-v0.3.2.zip) and click **Upload**. After installation, start a new chat with a fictional resume and job description and ask for a review. The standalone Markdown file is for chat attachments.
+In Claude, open **Plugins → Upload a plugin**. Select the unopened [Claude plugin ZIP](https://github.com/KongaraLikhith/resume-review-suite/releases/download/v0.3.3/resume-review-suite-claude-v0.3.3.zip) and click **Upload**. After installation, start a new chat with a fictional resume and job description and ask for a review. The standalone Markdown file is for chat attachments.
 
 ## ChatGPT Project
 

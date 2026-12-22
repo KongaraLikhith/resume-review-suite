@@ -50,6 +50,7 @@ skills/resume-tailor/references/validation.md
 skills/resume-tailor/references/writing.md
 skills/resume-tailor/scripts/score.py
 tests/test_downloads.py
+tests/test_feedback_gate.py
 tests/test_policy.py
 tests/test_quality.py
 tests/test_suite.py

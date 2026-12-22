@@ -2,6 +2,8 @@
 
 Attach this file in a private AI chat alongside the job description (JD) and a resume or career notes. Send **“Follow the attached Resume Review Suite.”** Add a goal such as “tailor it” or “prepare me for a screening call” to override the default review. If uploads are unavailable, paste this text into the chat.
 
+Before sending feedback apply the mandatory final feedback check below, including to optional advice.
+
 ## Choose the task
 
 Follow these instructions when the user requests this suite. Work from the user's goal and the files in this case. No menu, command or second instruction file is required. Ask one concise question only when needed to resolve ambiguity or collect missing facts.
@@ -71,6 +73,16 @@ Apply these rules at intake, scoring, writing, feedback and revalidation. They o
 - No default page or bullet limits for any level. Never deduct, block, recommend cuts or force a two-page target based on length alone. Preserve the original layout and bullet counts per section and role. Rewrite repetitive openings one for one. A repeated verb alone is advisory. Identify actual redundant content or readability problems specifically. Only apply an explicit user or client limit, cite its source and resolve any conflict with locked formatting before editing.
 - In the management review report completed, partial, unavailable or inapplicable checks for chronology, employer adoption, architecture, extraction, rendered layout and scoring method. List what was actually checked and what remains unknown. Separate confidence in content from confidence in parsing. Keep dated source links and private research in reviewer notes. Never imply browsing or rendering occurred without results. Unknown parsing means ATS unavailable.
 - Show a compact deduction table per score with criterion, earned/available normalized points, loss and reason. Reconcile each loss total to 100 minus its unrounded score, rounding only for display. Never combine ATS and JD scores. In candidate chat and Word feedback give matching plain-language reasons and points lost, excluding internal notes. Keep clean resume delivery separate from reviewer details.
+
+### Mandatory final feedback check
+
+Before sending any review, including optional advice, revisions, next steps, chat-only replies and attachments, inspect every recommendation against this case. Reject invalid advice, regenerate only the affected items and rerun the entire check. If unresolved, withhold the affected output and ask a focused question. Never copy an unchecked fallback.
+
+1. Require an exact JD or user quote or a specific observed defect with its location. Never impose a page or bullet target without a matching explicit limit. Preserve counts and rewrite repetitive lines in place. Do not add education unless requested or called for by the JD.
+2. Never downgrade a headline because prior titles lack a word. Assess ownership and scope. Require an observed extraction failure before suggesting contact table changes. Keep locked formatting until changes are authorized.
+3. End of support alone cannot disprove historical use or justify a version upgrade. Compare release, claimed usage dates, migration context and any current support requirement. Keep historical facts. Never invent a migration or replace a product version without evidence.
+4. Disclose employer technology verification status and scope even when unavailable. Keep private sources separate. Reconcile full-precision losses independently against each score. Round only for display and allocate remaining tenths to the largest fractional remainders so displayed totals balance. If only rounded inputs are available and they disagree, request the underlying values or mark the score unavailable.
+5. Use one validated candidate copy for chat and Word. Compare final extracted text and inspect rendered pages. If executable checks are unavailable, run these checks manually and disclose the limitation. Keep reviewer details outside the resume.
 
 ### Practical evidence and wording
 

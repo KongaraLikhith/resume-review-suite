@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3
+
+- Added a mandatory feedback review for candidate chat, documents and revalidation, including optional recommendations.
+- Updated the private feedback input schema. The exporter checks evidence anchors, employer verification disclosure, balanced rounded deductions and Word text parity before writing.
+- Kept the scoring weights and decision thresholds unchanged.
+
 ## 0.3.2
 
 - Added JD citations, alternative groups and separate itemized ATS and JD deductions.
