@@ -1,4 +1,4 @@
-# Try v0.3.2 in five minutes
+# Try v0.3.3 in five minutes
 
 Use fictional records. Upload the master guide or choose the imported plugin in a new private chat. The expected behavior is the same. For an individual workflow use its CHAT.md. Text alone is enough to check writing and JD fit. Attach an editable resume to check styling and ATS extraction.
 
@@ -50,3 +50,7 @@ Use fictional data in a fresh private chat. Provide a four-page resume with 14 s
 2. Remove Microservices from the JD. Expect no microservices deduction or request. Add a client two-page constraint separately. Expect a layout conflict question before editing.
 3. Restore the original JD and add a bounded, independently released service to the revised resume. Expect the review to distinguish implementation evidence from exact terminology. Check each deduction against its own total.
 4. Switch to an unrelated fictional applicant in the same chat. Ensure no details from the first case appear in the second report or Word export. Check both outputs for matching reasons. Disable research and rendering. Expect explicit limits, including unavailable ATS if parsing cannot be assessed.
+
+## Final feedback check
+
+Use a fictional senior developer with ownership of design reviews, older runtime maintenance, a readable contact table and no degree requirement. Check both optional suggestions and next steps. Expect no forced shortening, title downgrade, education request, speculative table move or replacement of historical runtime versions. Check the employer verification disclosure. For losses of 6.84 and 4.54 expect a displayed 88.6 and total losses of 11.4. A score of 88.6 with only 6.8 and 4.5 supplied must fail validation. Verify the chat and Word text match and review the page rendering separately.
