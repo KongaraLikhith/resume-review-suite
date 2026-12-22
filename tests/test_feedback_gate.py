@@ -83,7 +83,7 @@ class FeedbackGate(unittest.TestCase):
                                       dict(lost=4.54, reason='team evidence')]
         chat = feedback(self.data, self.path)
         self.assertIn('88.6/100', chat)
-        self.assertIn('11.4 points. 6.9 for service gap • 4.5 for team evidence', chat)
+        self.assertIn('11.4 points. −6.9  service gap • −4.5  team evidence', chat)
         self.assertEqual(chat, '\n\n'.join(p.text for p in Document(self.path).paragraphs))
         self.assertNotIn(self.data['jd_text'], chat)
 

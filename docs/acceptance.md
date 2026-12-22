@@ -1,4 +1,4 @@
-# Try v0.3.3 in five minutes
+# Try v0.3.4 in five minutes
 
 Use fictional records. Upload the master guide or choose the imported plugin in a new private chat. The expected behavior is the same. For an individual workflow use its CHAT.md. Text alone is enough to check writing and JD fit. Attach an editable resume to check styling and ATS extraction.
 
@@ -54,3 +54,7 @@ Use fictional data in a fresh private chat. Provide a four-page resume with 14 s
 ## Final feedback check
 
 Use a fictional senior developer with ownership of design reviews, older runtime maintenance, a readable contact table and no degree requirement. Check both optional suggestions and next steps. Expect no forced shortening, title downgrade, education request, speculative table move or replacement of historical runtime versions. Check the employer verification disclosure. For losses of 6.84 and 4.54 expect a displayed 88.6 and total losses of 11.4. A score of 88.6 with only 6.8 and 4.5 supplied must fail validation. Verify the chat and Word text match and review the page rendering separately.
+
+## Replay and research
+
+Use the fictional example in the validation reference. Freeze the plan, review the same case twice and compare both results. Changing the stored weight must fail. Remove a research entry while browsing is marked available and check that grading stops. Simulate unavailable browsing and check the limitation appears. Compare the candidate chat and document against the same ledger. In a live host verify dated sources manually and check the assistant used the saved rubric on the next submission.

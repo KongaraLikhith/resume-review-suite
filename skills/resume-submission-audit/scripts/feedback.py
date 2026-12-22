@@ -3,7 +3,8 @@ from decimal import Decimal
 from io import BytesIO
 import json
 import re
-import sys
+import argparse
+import hashlib
 from pathlib import Path
 
 from docx import Document
@@ -89,6 +90,10 @@ def validate_item(item, record):
     check_advice(advice, basis, re.sub(r"[-‐‑–—]", " ", anchor.lower()))
 
 
+class ReviewedLoss(dict):
+    """An in-memory deduction with a calculator-supplied citation."""
+
+
 def deductions(record, key, label):
     """Use full precision for validation and balance displayed tenths by largest remainder."""
     value = record.get(key)
@@ -109,7 +114,7 @@ def deductions(record, key, label):
         if type(loss) not in (int, float) or not 0 < loss <= 100:
             raise ValueError("Invalid point loss")
         reason = clean(entry["reason"])
-        check_advice(reason)
+        check_advice(reason.split(" JD line ")[0] if isinstance(entry, ReviewedLoss) else reason)
         reasons.append(reason)
         amounts.append(Decimal(str(loss)) * 10)
     if abs(sum(amounts) + Decimal(str(value))*10 - 1000) > Decimal("0.00001"):
@@ -121,7 +126,9 @@ def deductions(record, key, label):
     order = sorted(range(len(units)), key=lambda i: amounts[i]-units[i], reverse=True)
     for i in order[:extra]:
         units[i] += 1
-    details = [f"{u/10:.1f} for {r}" for u, r in zip(units, reasons)]
+    if len(units) == 1 and isinstance(entries[0], ReviewedLoss):
+        return f"{label} lost {units[0]/10:.1f} points. {reasons[0]}"
+    details = [f"−{u/10:.1f}  {r}" for u, r in zip(units, reasons)]
     return f"{label} lost {sum(units)/10:.1f} points. " + " • ".join(details)
 
 
@@ -242,7 +249,50 @@ def build(record, output):
     return "\n\n".join(text for _, text in lines)
 
 
+def bind_review(record, result):
+    """Derive scores and candidate-safe citations from the same private ledger."""
+    if not result.get("rubric_id") or not result.get("case_id"):
+        raise ValueError("Use the frozen review result")
+    payload = {k: v for k, v in result.items() if k != "review_id"}
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    if hashlib.sha256(encoded.encode()).hexdigest() != result.get("review_id"):
+        raise ValueError("Review changed since scoring. Rerun the calculation.")
+    record = dict(record)
+    if "losses" in record:
+        raise ValueError("The review supplies the losses")
+    record["losses"] = {}
+    explanations = record.pop("explanations", {})
+    for key, source in (("ats", "ats"), ("fit", "jd")):
+        if key in record and record[key] != result[source]:
+            raise ValueError("Feedback score differs from review")
+        record[key] = result[source]
+        losses = []
+        for row in result["breakdown"][source] or []:
+            if not row["lost"]:
+                continue
+            reason = clean(explanations.get(key, {}).get(row["id"]))
+            check_advice(reason)
+            check_advice(row["location"])
+            if row.get("jd_quote"):
+                reason += f' {row["jd_location"]} reads “{row["jd_quote"]}”.'
+            reason += " Resume check — " + clean(row["location"])
+            losses.append(ReviewedLoss(lost=row["lost"], reason=reason))
+        record["losses"][key] = losses
+    if "adoption" in record and record["adoption"] != result["adoption"]:
+        raise ValueError("Feedback research status differs from review")
+    if not record.get("changes") and any(i["code"] == "required_evidence_gap" for i in result["issues"]):
+        raise ValueError("Provide a targeted clarification for missing required evidence")
+    record["adoption"] = result["adoption"]
+    return record
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("feedback.py private-input.json new-feedback.docx")
-    print(build(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")), Path(sys.argv[2])))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--review", type=Path)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    record = json.loads(args.input.read_text(encoding="utf-8"))
+    if args.review:
+        record = bind_review(record, json.loads(args.review.read_text(encoding="utf-8")))
+    print(build(record, args.output))

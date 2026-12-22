@@ -34,6 +34,23 @@ Run `python3 scripts/score.py < evidence.json` relative to the skill. Use an ord
 {"requirements":[{"id":"runtime","group":"technical","status":"keyword only","primary":true}],"terms":[{"present":true,"primary":true}],"parse":[true,true,true,true,true]}
 ```
 
+### Reproducible review protocol
+
+For live assessments use the frozen review path. Legacy single-input examples below are arithmetic demonstrations only. Work privately. The assistant prepares the files. Never ask a candidate for JSON.
+
+1. Read the JD first. Use one stable lowercase ID per distinct competency. Consolidate repeated wording and explicit OR alternatives, split AND requirements, exclude inferred and optional items. Classify explicit job technologies as technical, supporting tools as tools, responsibilities as duties, minimum duration as experience, sector as domain, education as credentials and preferences as preferred. Do not score the same competency again under duties. Set required from explicit wording. Select up to three primary criteria only from stated priorities or central duties. Record the reason. Default to ordinary weight when unclear. Explicit numeric overrides need weight_quote. Use only approved aliases or complete interchangeable options in a terms list. Empty terms exclude that criterion from keyword scoring. Preserve punctuation in product names.
+2. Run python score.py --freeze < plan.json > rubric.json before grading evidence. Example plan on a single JD line
+
+    {"jd_text":"Required: Angular or React","criteria":[{"id":"frontend","line":1,"quote":"Angular or React","group":"technical","required":true,"terms":["Angular","React"]}]}
+
+3. Reuse the identical rubric for this requisition and all revisions. Store it with the private case or return it privately to management for reuse. Never send the case ledger to the candidate. If unavailable in a new chat, disclose fresh extraction and do not assert comparability. If requirements change, freeze a new rubric and rescore both versions. Compare rubric_id first, then case_id and per-row evidence to explain drift.
+4. Check actual browsing access. When available research every listed employer and technology during the claimed period before delivery. Use only public company and product details in queries. In each claim record research with query, finding and result (corroborated, inconclusive or blocked). For corroborated use release_source and adoption_source URLs, release and adoption months, plus research.release_published and research.adoption_published in YYYY-MM-DD. Read the dated sources and distinguish publication from actual use. An unsuccessful search is inconclusive. A failed tool call is blocked. With browsing unavailable or restricted record limitation. Never manufacture a lookup. The calculator checks supplied records and does not browse.
+5. Run python score.py --review rubric.json < case.json > review.json using actual extracted text. Example with unknown parsing
+
+    {"resume_text":"Skills: React","evidence":{"frontend":{"status":"keyword only","evidence":"Skills: React","location":"Skills"}},"claims":[],"no_claims_reason":"No employer attribution","browsing":"unavailable","limitation":"No web tool","parse":[null,null,null,null,null],"layout":"unavailable"}
+
+Use evidence keyed by criterion ID with status and the evidence fields below or alternatives. Include searched with actual sections searched for absent evidence. Pass layout as checked, failed or unavailable and parse_notes keyed by failed check name. Review every matched term for context. Only use the resume's visible reading order. Report execution to management, including rubric ID, case ID, checked and unresolved claim counts, dated sources, timeline and architecture limits, parsing results, rendered layout and manual steps. For every deduction show the exact JD quote and line plus resume excerpt and location or sections searched. Parsing defects use the actual location. Give one clear sentence per loss. If execution is unavailable do the same review manually and label the scores manual and non-replayed. Do not imply reproducibility across independent model extractions.
+
 ### Traceable scoring
 
 For live reviews supply jd_text and each row’s exact jd_quote and jd_location. A failed citation check requires correcting the evidence before scoring. Older illustrative inputs without jd_text skip that check. Verify the location and meaning manually. Set required explicitly on each row. Keep optional and inferred items outside scoring. Use one unique ID per requirement and one per term group.
