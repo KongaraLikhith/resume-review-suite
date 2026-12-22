@@ -59,6 +59,19 @@ For revalidation keep request IDs and reopen regressions. Give management a sepa
 
 Apply these checks to the entire candidate document at intake, after edits and again on the exported file. In a review, report defects without editing. When building or tailoring, fix supported wording, scan again and withhold a clean delivery until all material issues are resolved. If a missing fact prevents a fix, ask one focused question and mark the file as a draft. Do not ask for information already supplied.
 
+### Case boundaries and decision rules
+
+Apply these rules at intake, scoring, writing, feedback and revalidation. They override generic editorial preferences.
+
+- Start a separate case per candidate and requisition. Use only this JD, this resume, explicitly supplied case facts and authorized versions for this person. Ignore account memory, previous chats, other applicants and template content. If identity is unclear ask which file belongs to this case. Never introduce an outside employer, school, city or contact detail, even in questions. Score the current document alone. Confirmed notes may guide a revision. Recalculate after export.
+- Freeze the criteria and weights from the JD before inspecting candidate evidence. For every gap or hold, quote the exact JD clause and section or line, classify it as explicitly required, core duty, preferred, optional or inferred, then show the resume passage and location or state what was searched without a match. Give one precise correction or question. A duty alone does not create a mandatory credential. Exclude unsupported inferences and optional items from deductions. Cite client instructions separately. Keep file defects separate from JD gaps.
+- Count repeated requirements once. For Angular OR React, either supported option satisfies the full criterion and either visible term earns the full term weight. Never request the sibling in Skills or Summary. Preserve complete branches of compound alternatives. Score AND components individually. Resolve a slash from explicit wording elsewhere or ask if material. Do not silently require both.
+- Distinguish equivalent implementation with missing terminology, adjacent work, missing documentation and confirmed shortfall. When microservices are required, look for separate service responsibilities and independent deployment. Web API, dependency injection, caching or pipelines alone do not establish that architecture. Credit documented equivalent work even without the literal label. Explain a keyword loss separately. Ask about the boundary and release process if unclear. Never turn silence into a confirmed lack of experience.
+- Evaluate a senior headline from autonomy, design decisions, complexity, incident ownership, review, mentoring and growth. Never downgrade solely because prior titles lack “Senior”. Preserve historical titles exactly. Missing education only blocks when explicitly required. For local-only postings ask for confirmation separately. Never infer locality from a phone number or add a city without authorization.
+- No default page or bullet limits for any level. Never deduct, block, recommend cuts or force a two-page target based on length alone. Preserve the original layout and bullet counts per section and role. Rewrite repetitive openings one for one. A repeated verb alone is advisory. Identify actual redundant content or readability problems specifically. Only apply an explicit user or client limit, cite its source and resolve any conflict with locked formatting before editing.
+- In the management review report completed, partial, unavailable or inapplicable checks for chronology, employer adoption, architecture, extraction, rendered layout and scoring method. List what was actually checked and what remains unknown. Separate confidence in content from confidence in parsing. Keep dated source links and private research in reviewer notes. Never imply browsing or rendering occurred without results. Unknown parsing means ATS unavailable.
+- Show a compact deduction table per score with criterion, earned/available normalized points, loss and reason. Reconcile each loss total to 100 minus its unrounded score, rounding only for display. Never combine ATS and JD scores. In candidate chat and Word feedback give matching plain-language reasons and points lost, excluding internal notes. Keep clean resume delivery separate from reviewer details.
+
 ### Practical evidence and wording
 
 1. Read every summary statement, skill label and bullet across every role. Check for vague claims including “React concepts”, “database concepts”, “knowledge of”, “working knowledge”, “strong knowledge”, “basic understanding”, “understanding of”, “familiar with”, “exposure to”, “proficient in”, “hands-on experience with”, “experience in”, “worked on”, “responsible for”, “involved in” and variants. Reject generic proficiency claims in generated copy even if followed by a long list of JD terms. Keep legitimate names such as a knowledge base or proof of concept. Leave protected titles and project names verbatim.
@@ -107,6 +120,12 @@ Use one of the following stages. Each update appends a dated note in Comments an
 - Record actual or scheduled interview dates, offer and placement dates when applicable. Confirm conflicting or future actual dates. Ask for a next follow-up for active cases when useful. Never invent a due date.
 
 ## Optional local checks for environments with code execution
+
+### Traceable scoring
+
+For live reviews supply jd_text and each row’s exact jd_quote and jd_location. A failed citation check requires correcting the evidence before scoring. Older illustrative inputs without jd_text skip that check. Verify the location and meaning manually. Set required explicitly on each row. Keep optional and inferred items outside scoring. Use one unique ID per requirement and one per term group.
+
+For OR use alternatives on one requirement, with a list of separate objects containing status and each branch’s own evidence, location, section and claim_ids as applicable. Do not put evidence on the parent. For compound branches evaluate all components together before assigning branch status. The strongest validated branch wins. choices reports its zero-based index. For the corresponding term row use "any_of":[true,false] in place of "present". Both alternatives share one weight. Review breakdown.jd and breakdown.ats separately. Null ATS breakdown means the estimate is unavailable.
 
 ### Checking a file
 
@@ -358,7 +377,10 @@ def calculate(data):
     text = data.get("resume_text", "")
     checked, issues = check_claims(data.get("claims", []))
     issues.extend(scan(text, data.get("protected", [])))
-    applied = {}
+    applied, choices, criteria, term_ids = {}, {}, [], []
+    jd_text = data.get("jd_text")
+    if jd_text is not None and (not isinstance(jd_text, str) or not jd_text.strip()):
+        raise ValueError("Provide the full JD for citation checks")
     groups = {k: [] for k in WEIGHTS}
     required, terms, seen = [], [], set()
     def weight(row):
@@ -370,7 +392,22 @@ def calculate(data):
         if not row["id"] or row["id"] in seen:
             raise ValueError("Use unique nonempty criterion IDs")
         seen.add(row["id"])
-        status, reason = effective(row, text, checked)
+        if jd_text is not None:
+            quote = row.get("jd_quote", "")
+            if not quote.strip() or quote not in jd_text or not row.get("jd_location", "").strip():
+                raise ValueError("Check JD quotation and location for " + row["id"])
+        if "alternatives" in row:
+            options = row["alternatives"]
+            keys = {"status", "evidence", "section", "location", "claim_ids"}
+            if (not isinstance(options, list) or len(options) < 2 or keys.intersection(row)
+                    or any(not isinstance(o, dict) or "status" not in o or set(o) - keys for o in options)):
+                raise ValueError("Use separate complete evidence objects for OR branches")
+            results = [effective({**row, **o}, text, checked) for o in options]
+            best = max(range(len(results)), key=lambda i: STATUS[results[i][0]])
+            choices[row["id"]] = best
+            status, reason = results[best]
+        else:
+            status, reason = effective(row, text, checked)
         applied[row["id"]] = status
         if reason:
             issues.append({"criterion": row["id"], "code": reason})
@@ -378,18 +415,44 @@ def calculate(data):
             issues.append({"criterion": row["id"], "code": "required_evidence_gap"})
         pair = STATUS[status], weight(row)
         groups[row["group"]].append(pair)
+        criteria.append((row, pair))
         if row.get("required", row["group"] != "preferred"):
             required.append(pair)
     for row in data.get("terms", []):
-        if type(row["present"]) is not bool:
-            raise ValueError("Term presence must be boolean")
-        terms.append((row["present"], weight(row)))
+        values = row.get("any_of", [row.get("present")])
+        if (not isinstance(values, list) or any(type(v) is not bool for v in values)
+                or ("any_of" in row and ("present" in row or len(values) < 2))):
+            raise ValueError("Supply one boolean present or a list of alternative booleans")
+        ident = row.get("id", len(terms) + 1)
+        if ident in term_ids:
+            raise ValueError("Duplicate ATS term ID")
+        term_ids.append(ident)
+        terms.append((any(values), weight(row)))
     parse = data.get("parse", [])
     points = {k: [coverage(v)*WEIGHTS[k], WEIGHTS[k]] for k, v in groups.items() if v}
     fit = coverage([(earned/maximum, maximum) for earned, maximum in points.values()])
     ats = None
     if terms and len(parse) == 5 and all(type(p) is bool for p in parse):
         ats = 50*coverage(terms)+10*sum(parse)
+    def item(label, maximum, credit, reason):
+        return dict(id=label, available=maximum, earned=maximum*credit,
+                    lost=maximum*(1-credit), reason=reason)
+    total = sum(maximum for _, maximum in points.values())
+    jd_rows = []
+    for row, (credit, w) in criteria:
+        group = row["group"]
+        maximum = 100 * WEIGHTS[group] / total * w / sum(x for _, x in groups[group])
+        jd_rows.append(dict(item(row["id"], maximum, credit, applied[row["id"]]),
+                            jd_quote=row.get("jd_quote"), jd_location=row.get("jd_location")))
+    ats_rows = None
+    if ats is not None:
+        term_weight = sum(w for _, w in terms)
+        ats_rows = [item(key, 50*w/term_weight, present, "visible" if present else "missing term")
+                    for key, (present, w) in zip(term_ids, terms)]
+        labels = ["selectable text", "reading order", "contact and job dates",
+                  "headings and bullets", "clean extraction"]
+        ats_rows.extend(item(key, 10, ok, "pass" if ok else "parse failure")
+                        for key, ok in zip(labels, parse))
     def percent(pairs):
         return 100*coverage(pairs) if pairs else None
     if not terms or ats is None or fit is None:
@@ -397,10 +460,11 @@ def calculate(data):
     conflict = any(i["code"] in {"release_after_claim", "invalid_role_dates",
                    "missing_locked_text"} for i in issues)
     low = (fit is not None and fit < .7) or (ats is not None and ats < 70)
-    review = any(i["code"] != "internal_only" for i in issues)
+    review = any(i["code"] not in {"internal_only", "repeated_opening"} for i in issues)
     gate = ("NOT READY" if low or conflict else "NEEDS REVIEW"
             if review or fit < .85 or ats < 85 else "MANUAL CHECKS REQUIRED")
-    return dict(gate=gate, issues=issues, applied=applied, jd=100*fit if fit is not None else None, ats=ats, points=points,
+    return dict(choices=choices, breakdown={"jd": jd_rows, "ats": ats_rows},
+                gate=gate, issues=issues, applied=applied, jd=100*fit if fit is not None else None, ats=ats, points=points,
                 required=percent(required), preferred=percent(groups["preferred"]),
                 experience=percent(groups["experience"]))
 

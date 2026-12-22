@@ -228,7 +228,10 @@ def calculate(data):
     text = data.get("resume_text", "")
     checked, issues = check_claims(data.get("claims", []))
     issues.extend(scan(text, data.get("protected", [])))
-    applied = {}
+    applied, choices, criteria, term_ids = {}, {}, [], []
+    jd_text = data.get("jd_text")
+    if jd_text is not None and (not isinstance(jd_text, str) or not jd_text.strip()):
+        raise ValueError("Provide the full JD for citation checks")
     groups = {k: [] for k in WEIGHTS}
     required, terms, seen = [], [], set()
     def weight(row):
@@ -240,7 +243,22 @@ def calculate(data):
         if not row["id"] or row["id"] in seen:
             raise ValueError("Use unique nonempty criterion IDs")
         seen.add(row["id"])
-        status, reason = effective(row, text, checked)
+        if jd_text is not None:
+            quote = row.get("jd_quote", "")
+            if not quote.strip() or quote not in jd_text or not row.get("jd_location", "").strip():
+                raise ValueError("Check JD quotation and location for " + row["id"])
+        if "alternatives" in row:
+            options = row["alternatives"]
+            keys = {"status", "evidence", "section", "location", "claim_ids"}
+            if (not isinstance(options, list) or len(options) < 2 or keys.intersection(row)
+                    or any(not isinstance(o, dict) or "status" not in o or set(o) - keys for o in options)):
+                raise ValueError("Use separate complete evidence objects for OR branches")
+            results = [effective({**row, **o}, text, checked) for o in options]
+            best = max(range(len(results)), key=lambda i: STATUS[results[i][0]])
+            choices[row["id"]] = best
+            status, reason = results[best]
+        else:
+            status, reason = effective(row, text, checked)
         applied[row["id"]] = status
         if reason:
             issues.append({"criterion": row["id"], "code": reason})
@@ -248,18 +266,44 @@ def calculate(data):
             issues.append({"criterion": row["id"], "code": "required_evidence_gap"})
         pair = STATUS[status], weight(row)
         groups[row["group"]].append(pair)
+        criteria.append((row, pair))
         if row.get("required", row["group"] != "preferred"):
             required.append(pair)
     for row in data.get("terms", []):
-        if type(row["present"]) is not bool:
-            raise ValueError("Term presence must be boolean")
-        terms.append((row["present"], weight(row)))
+        values = row.get("any_of", [row.get("present")])
+        if (not isinstance(values, list) or any(type(v) is not bool for v in values)
+                or ("any_of" in row and ("present" in row or len(values) < 2))):
+            raise ValueError("Supply one boolean present or a list of alternative booleans")
+        ident = row.get("id", len(terms) + 1)
+        if ident in term_ids:
+            raise ValueError("Duplicate ATS term ID")
+        term_ids.append(ident)
+        terms.append((any(values), weight(row)))
     parse = data.get("parse", [])
     points = {k: [coverage(v)*WEIGHTS[k], WEIGHTS[k]] for k, v in groups.items() if v}
     fit = coverage([(earned/maximum, maximum) for earned, maximum in points.values()])
     ats = None
     if terms and len(parse) == 5 and all(type(p) is bool for p in parse):
         ats = 50*coverage(terms)+10*sum(parse)
+    def item(label, maximum, credit, reason):
+        return dict(id=label, available=maximum, earned=maximum*credit,
+                    lost=maximum*(1-credit), reason=reason)
+    total = sum(maximum for _, maximum in points.values())
+    jd_rows = []
+    for row, (credit, w) in criteria:
+        group = row["group"]
+        maximum = 100 * WEIGHTS[group] / total * w / sum(x for _, x in groups[group])
+        jd_rows.append(dict(item(row["id"], maximum, credit, applied[row["id"]]),
+                            jd_quote=row.get("jd_quote"), jd_location=row.get("jd_location")))
+    ats_rows = None
+    if ats is not None:
+        term_weight = sum(w for _, w in terms)
+        ats_rows = [item(key, 50*w/term_weight, present, "visible" if present else "missing term")
+                    for key, (present, w) in zip(term_ids, terms)]
+        labels = ["selectable text", "reading order", "contact and job dates",
+                  "headings and bullets", "clean extraction"]
+        ats_rows.extend(item(key, 10, ok, "pass" if ok else "parse failure")
+                        for key, ok in zip(labels, parse))
     def percent(pairs):
         return 100*coverage(pairs) if pairs else None
     if not terms or ats is None or fit is None:
@@ -267,10 +311,11 @@ def calculate(data):
     conflict = any(i["code"] in {"release_after_claim", "invalid_role_dates",
                    "missing_locked_text"} for i in issues)
     low = (fit is not None and fit < .7) or (ats is not None and ats < 70)
-    review = any(i["code"] != "internal_only" for i in issues)
+    review = any(i["code"] not in {"internal_only", "repeated_opening"} for i in issues)
     gate = ("NOT READY" if low or conflict else "NEEDS REVIEW"
             if review or fit < .85 or ats < 85 else "MANUAL CHECKS REQUIRED")
-    return dict(gate=gate, issues=issues, applied=applied, jd=100*fit if fit is not None else None, ats=ats, points=points,
+    return dict(choices=choices, breakdown={"jd": jd_rows, "ats": ats_rows},
+                gate=gate, issues=issues, applied=applied, jd=100*fit if fit is not None else None, ats=ats, points=points,
                 required=percent(required), preferred=percent(groups["preferred"]),
                 experience=percent(groups["experience"]))
 

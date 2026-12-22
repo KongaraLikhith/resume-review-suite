@@ -1,5 +1,6 @@
 """Write private Word feedback and print the same candidate-facing text for chat."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -12,7 +13,10 @@ from docx.shared import Inches, Pt, RGBColor
 def clean(value):
     if not isinstance(value, str) or not value.strip():
         raise ValueError("Each field must contain plain text")
-    return " ".join(value.split())
+    value = " ".join(value.split())
+    if re.search(r"\b(?:recruiter|manager|internal)[ -]only\b|\binternal comparison sample\b", value, re.I):
+        raise ValueError("Remove private review labels and notes before export")
+    return value
 
 
 def paragraphs(record):

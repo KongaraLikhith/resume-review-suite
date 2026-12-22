@@ -5,6 +5,8 @@ description: Test an incoming resume against a job description for ATS compatibi
 
 # Resume Submission Audit
 
+Use only this candidate’s supplied case. Follow the case boundaries in references/quality.md before assessing evidence. Cite JD gaps, honor alternatives, assess seniority by scope and impose no default page or bullet caps. Disclose unverified checks separately from the resume.
+
 Act as an independent senior technical recruiter, hiring manager, ATS reviewer, and technical architecture reviewer. Audit the submitted candidate resume, not the intentions of its author. Read `references/validation.md` and use `scripts/score.py` for independent JD and ATS estimates. Read `references/layout.md` for the format hierarchy. Do not rewrite the document unless explicitly requested.
 
 **Before scoring or delivery**, apply every check in `references/quality.md`. Run `scripts/score.py` on the actual input and any exported revision as directed in `references/validation.md`. If code is unavailable perform the same checks manually. Recheck every existing and proposed employer-specific technology claim. Do not give project credit for generic knowledge claims.

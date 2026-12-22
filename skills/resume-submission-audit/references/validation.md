@@ -34,6 +34,12 @@ Run `python3 scripts/score.py < evidence.json` relative to the skill. Use an ord
 {"requirements":[{"id":"runtime","group":"technical","status":"keyword only","primary":true}],"terms":[{"present":true,"primary":true}],"parse":[true,true,true,true,true]}
 ```
 
+### Traceable scoring
+
+For live reviews supply jd_text and each row’s exact jd_quote and jd_location. A failed citation check requires correcting the evidence before scoring. Older illustrative inputs without jd_text skip that check. Verify the location and meaning manually. Set required explicitly on each row. Keep optional and inferred items outside scoring. Use one unique ID per requirement and one per term group.
+
+For OR use alternatives on one requirement, with a list of separate objects containing status and each branch’s own evidence, location, section and claim_ids as applicable. Do not put evidence on the parent. For compound branches evaluate all components together before assigning branch status. The strongest validated branch wins. choices reports its zero-based index. For the corresponding term row use "any_of":[true,false] in place of "present". Both alternatives share one weight. Review breakdown.jd and breakdown.ats separately. Null ATS breakdown means the estimate is unavailable.
+
 ### Checking a file
 
 Run the included score.py from its directory in a trusted environment. Read only the intended private case. Use `python score.py --scan resume.docx` for a wording pass and `python score.py --resume resume.docx < evidence.json` for the full calculation. Plain text and Markdown are supported. For PDF, first extract text privately with one bullet per line and inspect the rendered pages separately. For a pasted resume omit file parsing points unless actually verified. The assistant prepares the private evidence input. Never require the candidate to write JSON.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+- Added JD citations, alternative groups and separate itemized ATS and JD deductions.
+- Scoped reviews to one candidate, protected seniority and layout decisions, and made repeated openings advisory.
+- Added research and parsing disclosures, candidate feedback checks and fictional regression scenarios.
+
 ## 0.3.1
 
 - Added a dedicated Claude plugin ZIP with all five workflows and the blank tracker. Fixed the missing Claude manifest for plugin uploads.
