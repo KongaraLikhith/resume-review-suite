@@ -38,6 +38,13 @@ def package():
     if json.loads(plugin['plugin.json'])['version'] != VERSION:
         raise ValueError('Plugin version mismatch')
     bundles['resume-review-suite-plugin'] = plugin
+    manifest = '.claude-plugin/plugin.json'
+    claude = {p: v for p, v in plugin.items()
+              if p.startswith('skills/') and not p.endswith('/agents/openai.yaml')}
+    claude[manifest] = source['resume-review-suite/' + manifest]
+    if json.loads(claude[manifest])['version'] != VERSION:
+        raise ValueError('Claude plugin version mismatch')
+    bundles['resume-review-suite-claude'] = claude
     for name, contents in sorted(bundles.items()):
         if name + '/SKILL.md' in contents:
             refs = [value for path, value in contents.items() if '/references/' in path]

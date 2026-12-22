@@ -1,3 +1,4 @@
+.claude-plugin/plugin.json
 .github/pull_request_template.md
 .github/workflows/verify.yml
 .gitignore
